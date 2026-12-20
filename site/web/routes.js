@@ -113,7 +113,7 @@ function refreshTime(){
 function label(button,s){if(!button)return;button.ariaLabel=t(s);if(button.hasAttribute('data-hint'))button.dataset.hint=t(s)}
 function langUI(){
  document.documentElement.lang=languageCodes[language];
- document.title=t('Szeyu Lau · 海边小屋|Szeyu Lau · 海邊小屋|Szeyu Lau · Seaside Studio|Szeyu Lau · Casa junto al mar');
+ document.title='Szeyu Lau';
  document.querySelector('.signature').ariaLabel='Szeyu Lau · '+t(topic.about);
  document.querySelector('#langMark').textContent=['中','粵','EN','ES'][language];
  document.querySelector('#objects').ariaLabel=t('探索小屋|探索小屋|Explore the house|Explorar la casa');
