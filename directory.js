@@ -33,7 +33,7 @@ const dirDescriptions=[
  '地图与足迹|地圖同足跡|Map and places|Mapa y lugares'
 ];
 function getBranches(){
- const item=(label,path,icon='note',children=null,keywords='')=>({label:t(label),href:path.startsWith('https:')||path.startsWith('read/')||path.startsWith('../')?path:'#/'+path,icon,children,keywords:label+' '+keywords});
+ const item=(label,path,icon='note',children=null,keywords='')=>({label:t(label),href:path.startsWith('https:')||path.startsWith('read/')||path.startsWith('../')||path.startsWith('media/')||path.startsWith('works/')?path:'#/'+path,icon,children,keywords:label+' '+keywords});
  const texts=essays.map(([,name],i)=>item(field('heading'+i)||name,'writing/e'+i,'note',null,name));
  const translations=[
    item('如何用系统思维赢得人生','read/systems.html','note',null,'系统性思维 system thinking BookNote'),
@@ -42,7 +42,7 @@ function getBranches(){
    item('如何用概率赢得人生','read/probability.html','note',null,'概率 统计学 风险 决策 Enisco'),
    item('像战略天才一样思考的 18 个思维模型','read/strategic-thinking.html','note',null,'战略 策略 思维模型 Natan Mohart')
  ];
- const books=[item('从0到1|從0到1|Zero to One|De cero a uno','read/zero-to-one.html','book',null,'从0-1 从零到一 彼得蒂尔'),item('万物皆模型|萬物皆模型|Everything Is a Model|Todo es un modelo','../media/books/mental-models-v1.pdf','book')];
+ const books=[item('从0到1|從0到1|Zero to One|De cero a uno','read/zero-to-one.html','book',null,'从0-1 从零到一 彼得蒂尔'),item('万物皆模型|萬物皆模型|Everything Is a Model|Todo es un modelo','media/books/mental-models-v1.pdf','book')];
  const sections=[
   [item('我是谁|我係邊個|Introduction|Mi perfil','about','about'),item('职业能力与履历|專業能力同經歷|Skills and career|Perfil profesional','about/skills','projects',null,'学习 工作 时间线'),item(topic.contact,'contact','letter')],
   [item('杭州F1城市赛预告片|杭州F1城市賽預告片|Hangzhou F1 City Race Trailer|Tráiler de F1 en Hangzhou','projects/film','film'),...projectData.map((p,i)=>item(p[1],'projects/p'+i,i===0?'arcade':'projects'))],

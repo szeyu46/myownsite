@@ -68,7 +68,7 @@ const projectData=[
 function projects(root){
   const label=t('杭州F1城市赛预告片|杭州F1城市賽預告片|Hangzhou F1 City Race Trailer|Tráiler de F1 en Hangzhou');
   const movie=`<article class="piece feature-film">
-    <div class="screening"><video aria-label="${label}" muted controls playsinline preload="none" poster="assets/hangzhou.webp" src="../media/films/hangzhou-f1-720p-v1.mp4"></video>
+    <div class="screening"><video aria-label="${label}" muted controls playsinline preload="none" poster="assets/hangzhou.webp" src="media/films/hangzhou-f1-720p-v1.mp4"></video>
     <button class="start-film" aria-label="${t('播放预告片|播放預告片|Play trailer|Reproducir tráiler')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg></button></div>
     <div class="film-meta"><small>${t('车迷概念短片|車迷概念短片|Fan concept film|Corto conceptual de fans')}</small><button class="audio-control" type="button"></button><time datetime="PT42S">00:42</time></div>
     <h3>${label}</h3>

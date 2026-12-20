@@ -8,7 +8,7 @@ const sharp=require('sharp');
 const root=join(__dirname,'..');
 const originals=join(root,'originals/art');
 const target=join(root,'site/web/assets');
-const offline=join(root,'preview/assets');
+const offline=join(root,'assets');
 const save=(key,b)=>{for(const dir of [target,offline])fs.writeFileSync(join(dir,key+'.webp'),b)};
 const scenes={
 // Shelf coordinates correspond to the 1672 × 941 layout. Light from the top bounces off the inner panel.

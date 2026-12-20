@@ -39,7 +39,7 @@ function readerIcon(){
  return '<svg viewBox="0 0 30 30" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7q-5-3-12-2v18q6-1 12 2 6-3 12-2V5q-7-1-12 2v18"/></svg>';
 }
 function bookshelf(){
- const base='../media/books/mental-models-v1.pdf';
+ const base='media/books/mental-models-v1.pdf';
  const title=t('万物皆模型|萬物皆模型|Everything Is a Model|Todo es un modelo');
  const chapters=[
   [1,'机会成本|機會成本|Opportunity cost|Coste de oportunidad'],

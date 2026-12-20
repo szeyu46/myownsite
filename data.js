@@ -9,7 +9,7 @@ const topic={
  tarot:'抽一张牌|抽張牌|Tarot|Tarot', timeline:'学习与工作|讀書同做嘢|My timeline|Mi recorrido',music:'唱片机|唱片機|Records|Música',books:'书架|書架|Bookshelf|Libros',wishes:'愿望清单|願望清單|Wish list|Deseos',contact:'邮箱|電郵|Email|Correo',weather:'四季与天气|四季同天氣|Weather|Tiempo', radar:'GitHub 新锐工具雷达|GitHub 新工具雷達|GitHub Radar|Radar de GitHub'
 };
 const tag='Work hard and play harder.';
-const sourceGH='https://github.com/szeyu46',ghLive='../works/';
+const sourceGH='https://github.com/szeyu46',ghLive='works/';
 const baseData={
  intro:'Work hard and play harder.',
  city:'杭州|杭州|Hangzhou|Hangzhou',birth:'1998.04',mbti:'ENTJ',mail:'Phoebeliu9846@gmail.com',instagram:'szeyulaulsy',
