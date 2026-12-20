@@ -1,0 +1,14 @@
+{
+  "title": "Szeyu Lau · 海边小屋",
+  "url": "https://szeyu-1507.blossomingcord8.chatgpt.site/",
+  "version": 8,
+  "files_in_source": 62,
+  "snapshot_date": "2026-12-20",
+  "database_binding": "DB",
+  "bucket_binding": "BUCKET",
+  "database_table": "room_editions",
+  "latest_revision": 1,
+  "local_revision": "v8",
+  "base_commit": "5eee9abd7f5435407f844992ed374f5e099343ba",
+  "base_files_in_source": 59
+}
