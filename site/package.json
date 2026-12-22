@@ -1,9 +1,0 @@
-{
-  "name": "szeyu-room",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "build": "node scripts/build.mjs",
-    "test": "node scripts/validate-artifact.mjs"
-  }
-}

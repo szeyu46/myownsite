@@ -26,11 +26,11 @@
  position:absolute;bottom:4%;left:7%;color:white;white-space:nowrap;transform:rotate(-4deg);
  font:400 7.7cqw/1.15 Postmark,"Snell Roundhand",cursive;text-shadow:0 2px 10px #23120069
 }
-#folio[data-cover=about]{--art:url('assets/offtime.webp');--focal:50%}
+#folio[data-cover=about]{--art:url('assets/offtime-1200.webp');--focal:50%}
 #folio[data-cover=about] #cover-art::before{width:100%;transform:none;left:0}
-#folio[data-cover=now],#folio[data-cover=projects]{--art:url('assets/workbench.webp')}
-#folio[data-cover=arcade],#folio[data-cover=writing]{--art:url('assets/desk.webp')}
-#folio[data-cover=collections],#folio[data-cover=explore]{--art:url('assets/offtime.webp')}
+#folio[data-cover=now],#folio[data-cover=projects]{--art:url('assets/workbench-1200.webp')}
+#folio[data-cover=arcade],#folio[data-cover=writing]{--art:url('assets/desk-1200.webp')}
+#folio[data-cover=collections],#folio[data-cover=explore]{--art:url('assets/offtime-1200.webp')}
 #folio:is([data-cover=projects],[data-cover=writing],[data-cover=explore]){--offset:-75%}
 #folio.spread #dismiss{
  position:absolute;top:calc(var(--leading) - 9px);right:calc(var(--gutter) - 10px);float:none;z-index:8;

@@ -71,6 +71,15 @@ function prefetchAdditionalPhotos(){
   if('requestIdleCallback' in window)requestIdleCallback(load,{timeout:2000});else setTimeout(load,300);
 }
 window.addEventListener('load',prefetchAdditionalPhotos,{once:true});
+const menuCoverImages=['assets/offtime-1200.webp','assets/workbench-1200.webp','assets/desk-1200.webp'];
+function preloadMenuCovers(){
+  menuCoverImages.forEach(src=>{const image=new Image();image.src=src});
+}
+function scheduleMenuCoverPreload(){
+  if('requestIdleCallback' in window) requestIdleCallback(preloadMenuCovers);
+  else setTimeout(preloadMenuCovers,1500);
+}
+window.addEventListener('load',scheduleMenuCoverPreload,{once:true});
 const liveClock=$('#local-clock');
 function updateClock(){
   const now=new Date(),time=[now.getHours(),now.getMinutes()].map(n=>String(n).padStart(2,'0')).join(':');

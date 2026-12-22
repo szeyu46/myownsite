@@ -15,7 +15,7 @@ const rooms=[
 ];
 const sceneMoods={
  about:{photo:'offtime',time:'afternoon',accent:'#ffd078'},
- projects:{photo:'work',time:'night',accent:'#8ae4da'},
+ projects:{photo:'working',time:'night',accent:'#8ae4da'},
  arcade:{photo:'desk',time:'afternoon',accent:'#a3e7aa'},
  writing:{photo:'workbench',time:'afternoon',accent:'#ffb990'},
  collections:{photo:'night',time:'night',accent:'#efb9fc'},
