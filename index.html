@@ -8,30 +8,33 @@
 <title>Szeyu Lau</title>
 <meta name="description" content="Szeyu Lau 的海边小屋。点电脑体验我的产品和游戏，翻开日记本读随笔，或在唱片机上挑一首歌。">
 <link rel="icon" href="assets/sun.svg" type="image/svg+xml">
-<link rel="preload" href="assets/afternoon-480.webp" as="image" imagesrcset="assets/afternoon-480.webp 480w, assets/afternoon-800.webp 800w, assets/afternoon-1200.webp 1200w, assets/afternoon.webp 1672w" imagesizes="(max-width: 690px) 100vw, (max-width: 1100px) 1000px, 1672px" fetchpriority="high">
-
-<link rel="stylesheet" href="room.css">
-<link rel="stylesheet" href="paper.css">
-<link rel="stylesheet" href="house.css">
-<link rel="stylesheet" href="magazine.css">
-<link rel="stylesheet" href="drawers.css">
-<link rel="stylesheet" href="atlas.css">
-<link rel="stylesheet" href="directory.css">
-<link rel="stylesheet" href="racer.css">
-<script src="data.js" defer></script>
-<script src="world.js" defer></script>
-<script src="journal.js" defer></script>
-<script src="pages.js" defer></script>
-<script src="shelf.js" defer></script>
-<script src="atlas.js" defer></script>
-<script src="extras.js" defer></script>
-<script src="routes.js" defer></script>
-<script src="tide.js" defer></script>
-<script src="directory.js" defer></script>
-<script src="racer.js" defer></script>
-<script src="room.js" defer></script>
+<script>
+(function(){
+  var h=new Date().getHours();
+  var slot=h>=6&&h<17?'afternoon':h>=17&&h<20?'sunset':'night';
+  var ids={afternoon:'day-photo',sunset:'dusk-photo',night:'night-photo'};
+  window.__sceneSlot=slot;
+  window.__scenePhoto=ids[slot];
+  var link=document.createElement('link');
+  link.rel='preload';
+  link.as='image';
+  link.href='assets/'+slot+'-480.webp';
+  link.setAttribute('imagesrcset','assets/'+slot+'-480.webp 480w, assets/'+slot+'-800.webp 800w, assets/'+slot+'-1200.webp 1200w, assets/'+slot+'.webp 1672w');
+  link.setAttribute('imagesizes','(max-width: 690px) 100vw, (max-width: 1100px) 1000px, 1672px');
+  link.setAttribute('fetchpriority','high');
+  document.head.appendChild(link);
+})();
+</script>
+<link rel="stylesheet" href="bundle.min.css">
+<script src="bundle.min.js" defer></script>
 </head>
 <body data-time="afternoon">
+<script>
+(function(){
+  var slot=window.__sceneSlot||'afternoon';
+  if(slot==='afternoon'||slot==='sunset'||slot==='night') document.body.dataset.time=slot;
+})();
+</script>
 <svg class="symbols" width="0" height="0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
 <symbol id="github" viewBox="0 0 24 24">
@@ -50,14 +53,30 @@
   <div id="ocean" aria-hidden="true"><i></i><i></i><i></i></div>
   <div id="model">
     <div class="photos">
-      <img id="day-photo" src="assets/afternoon-blur.webp" srcset="assets/afternoon-480.webp 480w, assets/afternoon-800.webp 800w, assets/afternoon-1200.webp 1200w, assets/afternoon.webp 1672w" sizes="(max-width: 690px) 100vw, (max-width: 1100px) 1000px, 1672px" alt="海上一间微缩工作室，屋檐下是书桌和书架，穿过拱门就到露台。" width="1672" height="941" fetchpriority="high" decoding="async">
+      <img id="day-photo" src="assets/afternoon-blur.webp" data-srcset="assets/afternoon-480.webp 480w, assets/afternoon-800.webp 800w, assets/afternoon-1200.webp 1200w, assets/afternoon.webp 1672w" sizes="(max-width: 690px) 100vw, (max-width: 1100px) 1000px, 1672px" alt="海上一间微缩工作室，屋檐下是书桌和书架，穿过拱门就到露台。" width="1672" height="941" fetchpriority="low" decoding="async">
       <img id="dusk-photo" src="assets/sunset-blur.webp" data-srcset="assets/sunset-480.webp 480w, assets/sunset-800.webp 800w, assets/sunset-1200.webp 1200w, assets/sunset.webp 1672w" sizes="(max-width: 690px) 100vw, (max-width: 1100px) 1000px, 1672px" alt="" width="1672" height="941" fetchpriority="low" decoding="async">
       <img id="night-photo" src="assets/night-blur.webp" data-srcset="assets/night-480.webp 480w, assets/night-800.webp 800w, assets/night-1200.webp 1200w, assets/night.webp 1672w" sizes="(max-width: 690px) 100vw, (max-width: 1100px) 1000px, 1672px" alt="" width="1672" height="941" fetchpriority="low" decoding="async">
-      <img id="work-photo" src="assets/working-blur.webp" data-srcset="assets/working-480.webp 480w, assets/working-800.webp 800w, assets/working-1200.webp 1200w, assets/working.webp 1672w" sizes="(max-width: 690px) 100vw, (max-width: 1100px) 1000px, 1672px" alt="" width="1672" height="941" fetchpriority="low" decoding="async">
-      <img id="offtime-photo" src="assets/offtime-blur.webp" data-srcset="assets/offtime-480.webp 480w, assets/offtime-800.webp 800w, assets/offtime-1200.webp 1200w, assets/offtime.webp 1536w" sizes="(max-width: 690px) 100vw, (max-width: 1100px) 1000px, 1672px" alt="" width="1536" height="1024" fetchpriority="low" decoding="async">
-      <img id="desk-photo" src="assets/desk-blur.webp" data-srcset="assets/desk-480.webp 480w, assets/desk-800.webp 800w, assets/desk-1200.webp 1200w, assets/desk.webp 1536w" sizes="(max-width: 690px) 100vw, (max-width: 1100px) 1000px, 1672px" alt="" width="1536" height="1024" fetchpriority="low" decoding="async">
-      <img id="workbench-photo" src="assets/workbench-blur.webp" data-srcset="assets/workbench-480.webp 480w, assets/workbench-800.webp 800w, assets/workbench-1200.webp 1200w, assets/workbench.webp 1536w" sizes="(max-width: 690px) 100vw, (max-width: 1100px) 1000px, 1672px" alt="" width="1536" height="1024" fetchpriority="low" decoding="async">
-      <img id="village-photo" src="assets/village-blur.webp" data-srcset="assets/village-480.webp 480w, assets/village-800.webp 800w, assets/village-1200.webp 1200w, assets/village.webp 1536w" sizes="(max-width: 690px) 100vw, (max-width: 1100px) 1000px, 1672px" alt="" width="1536" height="1024" fetchpriority="low" decoding="async">
+      <img id="work-photo" src="assets/working-blur.webp" data-srcset="assets/working-480.webp 480w, assets/working-800.webp 800w, assets/working-1200.webp 1200w, assets/working.webp 1672w" sizes="(max-width: 690px) 100vw, (max-width: 1100px) 1000px, 1672px" alt="" width="1672" height="941" fetchpriority="low" decoding="async" loading="lazy">
+      <img id="offtime-photo" src="assets/offtime-blur.webp" data-srcset="assets/offtime-480.webp 480w, assets/offtime-800.webp 800w, assets/offtime-1200.webp 1200w, assets/offtime.webp 1536w" sizes="(max-width: 690px) 100vw, (max-width: 1100px) 1000px, 1672px" alt="" width="1536" height="1024" fetchpriority="low" decoding="async" loading="lazy">
+      <img id="desk-photo" src="assets/desk-blur.webp" data-srcset="assets/desk-480.webp 480w, assets/desk-800.webp 800w, assets/desk-1200.webp 1200w, assets/desk.webp 1536w" sizes="(max-width: 690px) 100vw, (max-width: 1100px) 1000px, 1672px" alt="" width="1536" height="1024" fetchpriority="low" decoding="async" loading="lazy">
+      <img id="workbench-photo" src="assets/workbench-blur.webp" data-srcset="assets/workbench-480.webp 480w, assets/workbench-800.webp 800w, assets/workbench-1200.webp 1200w, assets/workbench.webp 1536w" sizes="(max-width: 690px) 100vw, (max-width: 1100px) 1000px, 1672px" alt="" width="1536" height="1024" fetchpriority="low" decoding="async" loading="lazy">
+      <img id="village-photo" src="assets/village-blur.webp" data-srcset="assets/village-480.webp 480w, assets/village-800.webp 800w, assets/village-1200.webp 1200w, assets/village.webp 1536w" sizes="(max-width: 690px) 100vw, (max-width: 1100px) 1000px, 1672px" alt="" width="1536" height="1024" fetchpriority="low" decoding="async" loading="lazy">
+<script>
+(function(){
+  var id=window.__scenePhoto||'day-photo';
+  document.querySelectorAll('.photos img').forEach(function(img){
+    if(img.id===id){
+      if(img.dataset.srcset) img.srcset=img.dataset.srcset;
+      img.loading='eager';
+      img.fetchPriority='high';
+      img.dataset.photoReady='1';
+    }else{
+      img.loading='lazy';
+      img.fetchPriority='low';
+    }
+  });
+})();
+</script>
       <div class="pup" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </div>
     <time id="local-clock" aria-hidden="true"><svg viewBox="0 0 51 27" preserveAspectRatio="none"><text x="25.5" y="21.5" text-anchor="middle" textLength="44" lengthAdjust="spacingAndGlyphs"></text></svg></time>

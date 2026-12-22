@@ -4,7 +4,12 @@ const home = $('#home'), model = $('#model'), photos = $('.photos'), menu = $('#
 const folio = $('#folio'), page = $('#page'), timeBtn = $('#time'), hideBtn = $('#hide'), exitView = $('#restore');
 const reduced = matchMedia('(prefers-reduced-motion:reduce)');
 const byId = new Map();
-let active = '', over = '', homeTime = 'afternoon', quiet = false, lastLink = null;
+function sceneSlot(date=new Date()){
+  const h=date.getHours();
+  return h>=6&&h<17?'afternoon':h>=17&&h<20?'sunset':'night';
+}
+const sceneSlots=['afternoon','sunset','night'];
+let active = '', over = '', homeTime = sceneSlots.includes(document.body.dataset.time)?document.body.dataset.time:sceneSlot(), quiet = false, lastLink = null;
 let sceneBox = {};
 async function copyEmail(button){
   const email=button.dataset.copyEmail||field('mail');
@@ -47,7 +52,7 @@ const objectsLabel={
 document.body.dataset.look='b';
 let routePart='';
 const photoIds={afternoon:'day-photo',sunset:'dusk-photo',night:'night-photo',working:'work-photo',offtime:'offtime-photo',desk:'desk-photo',workbench:'workbench-photo',village:'village-photo'};
-const afterLoadPhotos=['sunset','night','working','offtime','desk','workbench','village'];
+const afterLoadPhotos=['afternoon','sunset','night','working','offtime','desk','workbench','village'];
 function ensurePhoto(name){
   const image=document.getElementById(photoIds[name]);
   if(!image||image.dataset.photoReady)return;
