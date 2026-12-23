@@ -83,13 +83,14 @@ function projects(root){
 const gameList=[
    ['shop',projectData[0][1],'今天进多少货，鸡架卖多少钱，都由你定。|入幾多貨、賣幾錢，你話事。|Set the prices and decide how much to stock.|Decide qué comprar y a qué precio vender.','开店|開舖|Open shop|Abrir el puesto','jijia-simulator'],
    ['drive','代驾司机模拟器|代駕司機模擬器|Designated Driver|Conductor de relevo','选座城市，看看今晚能靠代驾赚多少。|揀個城市，睇下今晚做代駕賺到幾多。|Pick a city and see what a night on the road pays.|Elige ciudad y descubre cuánto da de sí un turno nocturno.','出车|出車|Start driving|Conducir','djdriver-simulator'],
-   ['tv','选秀导演模拟器|選秀導演模擬器|Talent Show Director|Dirección de talentos','100 位练习生，90 分钟正片。你会把镜头留给谁？|100 個練習生，90 分鐘正片。你會畀邊個多啲鏡頭？|A hundred trainees and 90 minutes of airtime. Who gets the spotlight?|Cien aspirantes y 90 minutos de emisión. ¿A quién le das protagonismo?','开始录制|開錄|Start filming|Grabar','xxdymnq']
+   ['tv','选秀导演模拟器|選秀導演模擬器|Talent Show Director|Dirección de talentos','100 位练习生，90 分钟正片。你会把镜头留给谁？|100 個練習生，90 分鐘正片。你會畀邊個多啲鏡頭？|A hundred trainees and 90 minutes of airtime. Who gets the spotlight?|Cien aspirantes y 90 minutos de emisión. ¿A quién le das protagonismo?','开始录制|開錄|Start filming|Grabar','https://szeyu46.github.io/xxdymnq/']
   ];
 const tarotEntry=['cards',topic.tarot,'想一件最近挂在心上的事，挑一张牌。|揀一張牌，諗吓最近掛心嘅事。|Think of a question and choose a card.|Piensa en algo que te importe y elige una carta.','抽一张牌|抽張牌|Draw a card|Sacar una carta','#/tarot'];
+const gameHref=path=>path.startsWith('#/')?path:path.startsWith('https:')?path:ghLive+path+'/index.html';
 function games(){
   return '<div class="entries">'+[...gameList,tarotEntry].map(([icon,title,story,action,path])=>{
-   const external=!path.startsWith('#/');
-   return `<a class="entry" href="${external?ghLive+path+'/index.html':path}"${external?' target="_blank" rel="noopener noreferrer"':''}>${sketch(art[icon])}<div><h3>${t(title)}</h3><p>${t(story)}</p><span class="ink-link">${t(action)}</span></div></a>`
+   const href=gameHref(path),external=!path.startsWith('#/');
+   return `<a class="entry" href="${href}"${external?' target="_blank" rel="noopener noreferrer"':''}>${sketch(art[icon])}<div><h3>${t(title)}</h3><p>${t(story)}</p><span class="ink-link">${t(action)}</span></div></a>`
   }).join('')+'</div>';
 }
 function radar(){

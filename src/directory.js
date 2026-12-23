@@ -46,7 +46,7 @@ function getBranches(){
  const sections=[
   [item('我是谁|我係邊個|Introduction|Mi perfil','about','about'),item('职业能力与履历|專業能力同經歷|Skills and career|Perfil profesional','about/skills','projects',null,'学习 工作 时间线'),item(topic.contact,'contact','letter')],
   [item('杭州F1城市赛预告片|杭州F1城市賽預告片|Hangzhou F1 City Race Trailer|Tráiler de F1 en Hangzhou','projects/film','film'),...projectData.map((p,i)=>item(p[1],'projects/p'+i,i===0?'arcade':'projects'))],
-  [...gameList.map(row=>item(row[1],ghLive+row[4]+'/index.html','arcade')),item(topic.tarot,'tarot','star')],
+  [...gameList.map(row=>item(row[1],gameHref(row[4]),'arcade')),item(topic.tarot,'tarot','star')],
   [item('短思考|短想法|Notes|Notas','writing','writing',texts),item('长文翻译|長文翻譯|Translations|Traducciones','writing/translations','globe',translations)],
   [item(topic.wishes,'wishes','note'),item(topic.music,'music','music',null,songs.map(s=>s[0]).join(' ')),item(topic.books,'books','book',books)],
   [item('展开地图|展開地圖|Unfold map|Desplegar mapa','explore/world','explore',regions.slice(1,5).map((r,i)=>item(r,'explore/area'+(i+1),'pin')))]
