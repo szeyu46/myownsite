@@ -109,6 +109,7 @@
 .spread #contents .piece:first-child{padding-top:0}
 .spread .piece{padding:2.1em 0}
 .spread .piece .preview-shot{border:0;border-radius:4px;margin:0 0 1.3em;box-shadow:none}
+.spread .piece .preview-shot.full-shot img{aspect-ratio:auto;height:auto;object-fit:contain}
 .spread #contents .piece h3{font-size:1.5em;margin:0 0 .3em}
 .spread .book-summary .solid{font-size:1rem}
 .spread #contents .book-summary h3{font:780 clamp(1.6rem,2.7vw,3.2rem)/1.2 var(--face);letter-spacing:-.045em}

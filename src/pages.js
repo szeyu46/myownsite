@@ -56,14 +56,21 @@ function current(){
     lines(field('questions'))+heading('想做的实验|想試嘅點子|Things I want to try|Ideas por probar')+lines(field('plans'));
 }
 const projectData=[
+ ['workbench','内容创作工作台|內容創作工作台|Content Workbench|Estación de Creación de Contenido',
+ '面向个人创作者的本地 AI 内容创作工作台，复古拉丝铝收音机控制台界面。覆盖多平台热点抓取、一键蒸馏、选题池、AI 起稿与多模型改写（ChatGPT / Grok / DeepSeek）、Skill 规则库与 Agent 调度，全程本地运行。|面向個人創作者嘅本地 AI 內容創作工作台，復古拉絲鋁收音機控制台介面。涵蓋多平台熱點抓取、一鍵蒸餾、選題池、AI 起稿同多模型改寫（ChatGPT / Grok / DeepSeek）、Skill 規則庫同 Agent 調度，全程本地運行。|Local AI content creation workbench for Mac with a retro brushed-aluminum radio console UI. Covers multi-platform trend scraping, one-click distillation, topic pool, AI drafting and multi-model rewriting (ChatGPT / Grok / DeepSeek), Skill library, and Agent orchestration.|Estación local de creación de contenido con IA para Mac con interfaz retro de radio en aluminio cepillado. Incluye captura de tendencias, destilación en un clic, banco de temas, redacción y reescritura multimodelo (ChatGPT / Grok / DeepSeek), biblioteca de Skills y orquestación de Agents.',
+ '下载 Mac 安装包 (.dmg)|下載 Mac 安裝包 (.dmg)|Download Mac Installer (.dmg)|Descargar instalador Mac (.dmg)',
+ ghLive+'content-workbench/ContentWorkbench_2.2.0_arm64.dmg','',
+ {cover:ghLive+'content-workbench/cover.png',download:'ContentWorkbench_2.2.0_arm64.dmg',fullShot:true,
+  meta:'Mac 桌面应用 · V2.2 (Apple Silicon)|Mac 桌面應用 · V2.2 (Apple Silicon)|Mac Desktop App · V2.2 (Apple Silicon)|App de escritorio Mac · V2.2 (Apple Silicon)',
+  hint:'macOS Apple Silicon (M 系列) · 首次打开若提示「已损坏」，终端运行 xattr -cr "/Applications/内容创作工作台.app"|macOS Apple Silicon (M 系列) · 首次打開若提示「已損壞」，終端機執行 xattr -cr "/Applications/內容創作工作台.app"|macOS Apple Silicon (M series) · If first launch says the app is damaged, run xattr -cr "/Applications/内容创作工作台.app" in Terminal|macOS Apple Silicon (serie M) · Si al abrir aparece «dañado», ejecuta xattr -cr "/Applications/内容创作工作台.app" en Terminal'}],
  ['stall','鸡架老板模拟器|雞架老闆模擬器|Chicken Shop Simulator|Simulador de un puesto de pollo',
  '一份鸡架定多少钱，才能同时留住熟客、付得起房租？我把进货、定价和街坊的选择放进一家小店。你来做老板。|一份雞架賣幾錢，先可以留住街坊又交到租？入貨同定價都交畀你決定。|How much can a chicken stall charge and still keep its regulars? Run the shop and try to cover the rent.|¿Qué precio mantiene a tus clientes y cubre el alquiler? Toma las riendas del puesto y haz las cuentas.',
- '进店试玩|入舖試玩|Play now|Jugar',ghLive+'jijia-simulator/index.html',repository+'/jijia-simulator'],
+ '进店试玩|入舖試玩|Play now|Jugar',ghLive+'jijia-simulator/index.html',repository+'/jijia-simulator',{external:true}],
  ['deck','Tarot Creator','从一次大众塔罗帖的拆解开始。我把选题、抽牌、写稿和图片排版串成了一个开源 Skill，给每次创作留出改稿和确认的时间。|由拆解一篇塔羅帖開始，我將揀題、抽牌、寫稿同排版整成開源 Skill，仲可以逐步改稿。|I took apart the making of a tarot post and turned the steps into an open-source skill, from choosing a topic to reviewing the finished layouts.|Desmonté el proceso de crear una publicación de tarot. Este recurso abierto reúne tema, tirada, redacción y maquetación con espacio para revisar.',
  '看案例|睇實例|View example|Ver ejemplo','#/sample',repository+'/tarot-creator'],
  ['signal','GitHub 新锐工具雷达|GitHub 新工具雷達|GitHub Tool Radar|Radar de GitHub',
  '我想在中文安装教程出现之前，先试试刚冒头的小工具。每天看 GitHub 的新增关注、实际用途和中文安装说明，筛出几件值得动手试的项目。|我想早啲試用有潛質嘅小工具，每日睇 GitHub 關注度、用途同中文安裝說明。|I wanted to find small tools before the first Chinese guides appeared. Each day I check growth, practical uses and installation docs.|Busco herramientas antes de que aparezcan sus primeras guías en chino. Reviso el crecimiento, la utilidad y las instrucciones de instalación.',
- '翻阅日报选摘|睇日報選摘|Browse picks|Ver selección','#/radar','https://github.com/trending']
+ '翻阅日报选摘|睇日報選摘|Browse picks|Ver selección','#/radar','https://github.com/trending',{repoLabel:'GitHub Trending'}]
 ];
 function projects(root){
   const label=t('杭州F1城市赛预告片|杭州F1城市賽預告片|Hangzhou F1 City Race Trailer|Tráiler de F1 en Hangzhou');
@@ -74,14 +81,23 @@ function projects(root){
     <h3>${label}</h3>
     <p>${t('如果把杭州变成一条 F1 赛道呢？从西湖的日落，到钱江新城亮灯，42 秒跑完我想象中的一圈。|如果杭州變成 F1 賽道呢？由西湖日落，到錢江新城亮燈，42 秒跑完我想像中嘅一圈。|What if Hangzhou were an F1 circuit? One imagined lap, from sunset on West Lake to the lights of Qianjiang New City.|¿Y si Hangzhou fuera un circuito de F1? Una vuelta imaginaria desde el atardecer en el Lago del Oeste hasta las luces de Qianjiang.')}</p>
   </article>`;
-  return movie+projectData.map(([key,title,background,label,url,repo],i)=>`<article class="piece">
-  <a href="${url}" ${i?'':'target="_blank" rel="noopener noreferrer"'} class="preview-shot" aria-label="${t(label)}"><img alt="${t(title)}" src="assets/${key}.webp" loading="lazy"></a>
+  return movie+projectData.map(([key,title,background,label,url,repo,extraMeta],i)=>{
+    const meta=extraMeta||{};
+    const cover=meta.cover||('assets/'+key+'.webp');
+    const download=meta.download?` download="${esc(meta.download)}"`:'';
+    const blank=meta.external?' target="_blank" rel="noopener noreferrer"':'';
+    const shot=meta.fullShot?' preview-shot full-shot':'preview-shot';
+    return `<article class="piece">
+  <a href="${url}"${blank}${download} class="${shot.trim()}" aria-label="${t(label)}"><img alt="${t(title)}" src="${cover}" loading="lazy"></a>
+  ${meta.meta?'<p class="mini">'+t(meta.meta)+'</p>':''}
   <h3>${t(title)}</h3><p>${esc(field('piece'+i)||t(background))}</p>
-  <div class="names"><a href="${url}" ${i?'':'target="_blank" rel="noopener noreferrer"'} class="solid">${t(label)}</a>${ext(repo,i===2?'GitHub Trending':'GitHub')}</div></article>`).join('')+
+  ${meta.hint?'<p class="footnote">'+t(meta.hint)+'</p>':''}
+  <div class="names"><a href="${url}"${blank}${download} class="solid">${t(label)}</a>${repo?ext(repo,meta.repoLabel||'GitHub'):''}</div></article>`;
+  }).join('')+
   extra('moreWork');
 }
 const gameList=[
-   ['shop',projectData[0][1],'今天进多少货，鸡架卖多少钱，都由你定。|入幾多貨、賣幾錢，你話事。|Set the prices and decide how much to stock.|Decide qué comprar y a qué precio vender.','开店|開舖|Open shop|Abrir el puesto','jijia-simulator'],
+   ['shop',projectData.find(row=>row[0]==='stall')[1],'今天进多少货，鸡架卖多少钱，都由你定。|入幾多貨、賣幾錢，你話事。|Set the prices and decide how much to stock.|Decide qué comprar y a qué precio vender.','开店|開舖|Open shop|Abrir el puesto','jijia-simulator'],
    ['drive','代驾司机模拟器|代駕司機模擬器|Designated Driver|Conductor de relevo','选座城市，看看今晚能靠代驾赚多少。|揀個城市，睇下今晚做代駕賺到幾多。|Pick a city and see what a night on the road pays.|Elige ciudad y descubre cuánto da de sí un turno nocturno.','出车|出車|Start driving|Conducir','djdriver-simulator'],
    ['tv','选秀导演模拟器|選秀導演模擬器|Talent Show Director|Dirección de talentos','100 位练习生，90 分钟正片。你会把镜头留给谁？|100 個練習生，90 分鐘正片。你會畀邊個多啲鏡頭？|A hundred trainees and 90 minutes of airtime. Who gets the spotlight?|Cien aspirantes y 90 minutos de emisión. ¿A quién le das protagonismo?','开始录制|開錄|Start filming|Grabar','https://szeyu46.github.io/xxdymnq/']
   ];

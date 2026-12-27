@@ -55,6 +55,9 @@ footer{gap:clamp(4px,.45vw,15px)}
 .preview-shot{display:block;background:#eadfca;margin:0 0 14px;border:5px solid #fffbf4;box-shadow:0 2px 7px #70542e37;border-radius:10px;overflow:hidden}
 .preview-shot img{display:block;width:100%;aspect-ratio:2/1;object-position:center;object-fit:cover;transition:transform .4s}
 .preview-shot:hover img{transform:scale(1.04)}
+.preview-shot.full-shot{background:#d8d4cc}
+.preview-shot.full-shot img{aspect-ratio:auto;height:auto;object-fit:contain;object-position:center}
+.preview-shot.full-shot:hover img{transform:none}
 #contents .piece h3{font-size:1.22rem}
 .map{background:radial-gradient(ellipse at 60% 40%,#266273,#113a4b);border-radius:16px;padding:0 0 6px;overflow:hidden}
 .map svg{width:100%;display:block}
