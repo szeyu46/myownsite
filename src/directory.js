@@ -45,7 +45,7 @@ function getBranches(){
  const books=[item('从0到1|從0到1|Zero to One|De cero a uno','read/zero-to-one.html','book',null,'从0-1 从零到一 彼得蒂尔'),item('万物皆模型|萬物皆模型|Everything Is a Model|Todo es un modelo','media/books/mental-models-v1.pdf','book')];
  const sections=[
   [item('我是谁|我係邊個|Introduction|Mi perfil','about','about'),item('职业能力与履历|專業能力同經歷|Skills and career|Perfil profesional','about/skills','projects',null,'学习 工作 时间线'),item(topic.contact,'contact','letter')],
-  [item('杭州F1城市赛预告片|杭州F1城市賽預告片|Hangzhou F1 City Race Trailer|Tráiler de F1 en Hangzhou','projects/film','film'),...projectData.map((p,i)=>item(p[1],'projects/p'+i,i===0?'arcade':'projects'))],
+  [item('杭州F1城市赛预告片|杭州F1城市賽預告片|Hangzhou F1 City Race Trailer|Tráiler de F1 en Hangzhou','projects/film','film'),...projectData.map((p,i)=>item(p[1],'projects/p'+i,p[0]==='stall'?'arcade':'projects'))],
   [...gameList.map(row=>item(row[1],gameHref(row[4]),'arcade')),item(topic.tarot,'tarot','star')],
   [item('短思考|短想法|Notes|Notas','writing','writing',texts),item('长文翻译|長文翻譯|Translations|Traducciones','writing/translations','globe',translations)],
   [item(topic.wishes,'wishes','note'),item(topic.music,'music','music',null,songs.map(s=>s[0]).join(' ')),item(topic.books,'books','book',books)],
@@ -155,7 +155,7 @@ function jumpToPart(id,node){
    let target;
    if(id==='timeline')target=node.querySelector('#career');
    if(id==='now')target=node.querySelectorAll('#contents .kicker')[part==='plans'?1:0];
-   if(id==='projects'&&/^p[0-2]$/.test(part))target=node.querySelectorAll('.piece')[Number(part[1])+1];
+   if(id==='projects'&&/^p\d+$/.test(part))target=node.querySelectorAll('.piece')[Number(part.slice(1))+1];
    if(id==='writing'&&/^e[0-2]$/.test(part)){
      target=node.querySelector('[data-entry="'+part[1]+'"]');if(target)target.open=true;
    }
